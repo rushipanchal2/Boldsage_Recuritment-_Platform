@@ -67,6 +67,7 @@ class GroqClient:
             temperature: Sampling temperature
             max_tokens: Maximum tokens to generate
             
+            
         Returns:
             Model response text
         """
