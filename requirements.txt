@@ -1,0 +1,40 @@
+Flask
+Flask-CORS
+crewai
+crewai-tools
+langchain
+langchain-groq
+groq
+PyPDF2
+python-docx
+python-dotenv
+requests
+PyPDF2
+docx
+pandas
+
+
+#python-magic-bin==0.4.14; sys_platform == "win32"
+
+
+# # Core Framework
+# Flask==3.0.0
+# Flask-CORS==4.0.0
+
+# # AI & Agents
+# #crewai==0.28.8
+# crewai==1.6.1
+# langchain==0.1.0
+# langchain-groq==0.0.1
+
+# # Document Processing
+# PyPDF2==3.0.1
+# python-docx==1.1.0
+# python-magic-bin==0.4.14; sys_platform == 'win32'
+
+# # Environment & Configuration
+# python-dotenv==1.2.0
+
+# # Utilities
+# requests==2.31.0
+# Werkzeug==3.0.1
