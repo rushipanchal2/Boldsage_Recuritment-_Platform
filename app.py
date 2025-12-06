@@ -17,8 +17,17 @@ import secrets
 import requests  
 from utils.resume_parser import ResumeParser
 from agents.hr_assistant import HRAssistantOrchestrator
+import logging
+
+logging.basicConfig(level=logging.DEBUG)
+logger = logging.getLogger(__name__)
 
 load_dotenv()
+
+
+
+
+
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', secrets.token_hex(16))
@@ -37,6 +46,20 @@ hr_assistant = HRAssistantOrchestrator(groq_api_key)
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in {'pdf', 'docx', 'doc', 'txt', 'xlsx', 'csv'}
 
+@app.before_request
+def log_request():
+    logger.info(f"REQUEST: {request.method} {request.path}")
+    if request.is_json:
+        logger.info(f"DATA: {request.get_json()}")
+    elif request.files:
+        logger.info(f"FILES: {list(request.files.keys())}")
+    else:
+        logger.info(f"CONTENT-TYPE: {request.content_type}")
+
+@app.after_request
+def log_response(response):
+    logger.info(f"RESPONSE: {response.status_code}")
+    return response
 
 @app.route('/')
 def index():
